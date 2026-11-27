@@ -1,51 +1,165 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&family=Share+Tech+Mono&family=Orbitron:wght@400;600;800;900&display=swap');
 @import "tailwindcss";
 
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-tech: "Orbitron", sans-serif;
-  --font-mono: "Share Tech Mono", monospace;
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-display: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-onest: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-michroma: "Michroma", sans-serif;
   
-  --color-cyber-red: #ff3b30;
-  --color-cyber-orange: #ff9500;
+  /* Brand Kit: Project AXION Official Palette */
+  --color-pure-white: #FFFFFF;
+  --color-soft-gray: #EDEDED;
+  --color-silver-gray: #A2A2A2;
+  --color-warm-cream: #FEE8D2;
+  --color-vibrant-orange: #FF6701;
+  --color-deep-black: #000000;
+  
+  /* Semantic Tokens for High-End Editorial Layout */
+  --color-brand-primary: #FF6701;
+  --color-brand-cream: #FEE8D2;
+  --color-brand-black: #000000;
+  --color-brand-canvas: #FFFDFB;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-surface-soft: #F9F6F1;
+  --color-brand-border: #E8E2D8;
+  --color-brand-muted: #6B6864;
+  
+  /* Aliases for backwards compatibility */
+  --color-brand-orange: #FF6701;
+  --color-brand-amber: #FF6701;
+  --color-brand-gold: #FEE8D2;
+  --color-brand-dark: #000000;
+  --color-brand-secondary: #000000;
 }
 
-/* Custom glassmorphism or cyber styles */
-.cyber-glass {
-  background: rgba(10, 10, 12, 0.45);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* ─── GLOBAL TYPOGRAPHY ──────────────────────────────────────────────────── */
+
+/* H1: Helvetica Now Display Regular + bold */
+h1 {
+  font-family: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
 }
 
-.cyber-glass-glow {
-  background: rgba(20, 10, 10, 0.6);
-  backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 59, 48, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(255, 59, 48, 0.05);
+/* H2–H6: Helvetica Now Display Medium */
+h2, h3, h4, h5, h6 {
+  font-family: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Glow effects */
-.glow-red {
-  box-shadow: 0 0 40px rgba(255, 59, 48, 0.15);
+/* font-onest → Helvetica Now Display Medium (global replacement) */
+.font-onest {
+  font-family: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
 }
 
-.glow-orange {
-  box-shadow: 0 0 40px rgba(255, 149, 0, 0.15);
+/* font-michroma stays for Sunfizz / tech branding */
+.font-michroma {
+  font-family: 'Michroma', sans-serif;
 }
 
-/* Custom scrollbar to keep it clean */
+/* Label Caps — Helvetica Now Display Medium */
+.label-caps {
+  font-family: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Watermark outline effect */
+.text-outline-axion {
+  -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.08);
+  color: transparent;
+}
+
+/* Atmospheric lighting and background for the site (Warm Cream & Apricot Glow) */
+.hero-warm-mask {
+  background: radial-gradient(circle at 50% 38%, rgba(255, 103, 1, 0.14) 0%, rgba(254, 232, 210, 0.55) 45%, rgba(255, 253, 251, 0.98) 85%, #FFFDFB 100%);
+}
+
+/* Degradado suave para fundir imágenes y videos de manera natural con el fondo */
+.media-bottom-fade {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.8) 70%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.8) 70%, rgba(0, 0, 0, 0) 100%);
+}
+
+.media-ambient-overlay {
+  background: linear-gradient(to bottom, transparent 35%, rgba(254, 232, 210, 0.6) 75%, #FEE8D2 100%);
+}
+
+/* Luxury cream glass pills matching Image 2 ([TRAINING], [EQUIPMENT]) */
+.cream-pill {
+  background: rgba(254, 232, 210, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 226, 216, 0.8);
+  color: #000000;
+}
+.cream-pill:hover {
+  background: rgba(254, 232, 210, 0.9);
+  border-color: #FF6701;
+}
+
+/* Card glass surfaces for light luxury aesthetic */
+.luxury-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+.luxury-card:hover {
+  border-color: #FF6701;
+  box-shadow: 0 15px 40px rgba(255, 103, 1, 0.08);
+}
+
+/* Kinetic Progress Bar Track */
+.metric-track {
+  background: #EDEDED;
+}
+.metric-fill {
+  background: linear-gradient(90deg, #FF6701 0%, #FFA040 100%);
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #FFFDFB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #222;
+  background: #EDEDED;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff3b30;
+  background: #FF6701;
 }
-

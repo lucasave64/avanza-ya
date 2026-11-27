@@ -1,127 +1,134 @@
-import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Metrics from "./components/Metrics";
-import VideoCarousel from "./components/VideoCarousel";
-import FooterPartners from "./components/FooterPartners";
-import Customizer from "./components/Customizer";
+import Enfoque from "./components/Enfoque";
+import Services from "./components/Services";
+import Proyectos from "./components/Proyectos";
+import MotionShowcase from "./components/MotionShowcase";
+import AboutMe from "./components/AboutMe";
+import Contact from "./components/Contact";
+import { Linkedin, Instagram, Facebook } from "lucide-react";
+// @ts-ignore
+import avanzaYaLogo from "@/src/assets/images/public/Logo Avanza Ya New.png";
 
 export default function App() {
-  // Theme and customization states
-  const [colorTheme, setColorTheme] = useState("red");
-  const [agencyName, setAgencyName] = useState("GAMER");
-  const [showMockup, setShowMockup] = useState(true);
-  const [uploadedBgUrl, setUploadedBgUrl] = useState<string | null>(null);
-  const [customizerOpen, setCustomizerOpen] = useState(false);
-  const [gridOpacity, setGridOpacity] = useState(0.4);
-  const [bgGlowIntensity, setBgGlowIntensity] = useState(0.15);
-
-  // Get current accent hex
-  const getThemeColorHex = () => {
-    switch (colorTheme) {
-      case "cyan": return "#00f0ff";
-      case "green": return "#10b981";
-      case "purple": return "#a855f7";
-      case "orange": return "#ff9500";
-      default: return "#ff3b30";
-    }
-  };
-
-  const activeColorHex = getThemeColorHex();
-
   return (
-    <div className="min-h-screen bg-[#050507] text-white overflow-x-hidden relative font-sans">
+    <div className="min-h-screen bg-[#FFFDFB] text-black font-body selection:bg-brand-primary selection:text-white relative overflow-x-hidden">
       
-      {/* 1. Global Interactive Ambient Aurora Backdrops */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        
-        {/* Continuous slow animating aurora spots mimicking premium design background */}
+      {/* 1. Global Ambient Backdrops (Below Hero) */}
+      <div className="absolute top-[100vh] inset-x-0 bottom-0 pointer-events-none overflow-hidden z-0">
         <div 
-          className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full blur-[200px] transition-all duration-1000 animate-pulse"
-          style={{ 
-            backgroundColor: `${activeColorHex}`,
-            opacity: bgGlowIntensity,
-            animationDuration: "10s"
-          }}
-        ></div>
+          className="absolute top-[10%] left-[20%] w-[700px] h-[700px] rounded-full blur-[220px] bg-brand-primary/10 pointer-events-none"
+        />
         
         <div 
-          className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] rounded-full blur-[180px] transition-all duration-1000"
-          style={{ 
-            backgroundColor: `${activeColorHex}`,
-            opacity: bgGlowIntensity * 0.7,
-          }}
-        ></div>
+          className="absolute top-[40%] right-[10%] w-[600px] h-[600px] rounded-full blur-[200px] bg-[#FEE8D2]/60 pointer-events-none"
+        />
 
-        {/* Global Tech Grid lines with custom opacity */}
         <div 
-          className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px]"
-          style={{ opacity: gridOpacity }}
-        ></div>
-
-        {/* Vertical/Horizontal tech crosshair markers matching the original screenshot's style */}
-        <div className="absolute top-24 left-1/2 w-[1px] h-32 bg-white/5 -translate-x-1/2"></div>
-        <div className="absolute top-24 left-1/2 -translate-x-1/2 flex justify-between w-64 text-[9px] font-mono text-neutral-600 px-2">
-          <span>PORTAL_GRID_SEC_X</span>
-          <span>VAL_8.12</span>
-        </div>
+          className="absolute bottom-[20%] left-[5%] w-[550px] h-[550px] rounded-full blur-[200px] bg-brand-primary/8 pointer-events-none"
+        />
       </div>
 
       {/* 2. Top Navigation Bar */}
-      <Navbar colorTheme={colorTheme} />
+      <Navbar />
 
       {/* 3. Core Landing Page Contents */}
       <main className="relative z-10 w-full flex flex-col items-center">
         
-        {/* Hero Section */}
-        <Hero 
-          colorTheme={colorTheme} 
-          agencyName={agencyName}
-          showMockup={showMockup}
-          uploadedBgUrl={uploadedBgUrl}
-        />
+        {/* 1. Portada (Hero) con video y degradado natural */}
+        <Hero />
 
-        {/* Mid-level Results Metrics Panel */}
-        <Metrics colorTheme={colorTheme} />
+        {/* 2. El Enfoque (Personas + Tecnología & Concept Vision & Métricas) */}
+        <Enfoque />
 
-        {/* Interactive Video Showcase Carousel */}
-        <VideoCarousel />
+        {/* 3. Áreas de Trabajo y Servicios */}
+        <Services />
 
-        {/* Bottom Partners Logo Grid & Company Tenet */}
-        <FooterPartners colorTheme={colorTheme} />
+        {/* 4. Sección Proyectos (Tienda Online IA + Botellas 3D) */}
+        <Proyectos />
+
+        {/* 5. Avanza Ya en Movimiento (Motion 3D) */}
+        <MotionShowcase />
+
+        {/* 5. Sobre mí y Respaldo Técnico (Lucas Avenente + Google Cloud Skills) */}
+        <AboutMe />
+
+        {/* 6. Contacto (Cierre) */}
+        <Contact />
 
       </main>
 
-      {/* 4. Elegant Minimalistic Footer */}
-      <footer className="w-full py-8 border-t border-white/5 bg-neutral-950/40 backdrop-blur-md relative z-10 text-center text-[10px] font-mono text-neutral-500 tracking-wider">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-2">
-            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: activeColorHex }} />
-            <span>Contenido creado por Avanza Ya.</span>
+      {/* 4. Site Footer en tono Warm Cream / Soft Gray */}
+      <footer className="w-full py-12 border-t border-[#E8E2D8] bg-[#F9F6F1] relative z-10 text-xs font-onest text-neutral-600">
+        <div className="max-w-[1520px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          
+          {/* Logo & Slogan */}
+          <div className="flex items-center gap-3">
+            <img 
+              src={avanzaYaLogo} 
+              alt="Avanza Ya" 
+              className="w-7 h-7 object-contain"
+            />
+            <span className="font-michroma text-sm font-bold text-black tracking-widest uppercase">
+              AVANZA<span className="text-brand-primary">.</span>YA
+            </span>
+            <span className="text-neutral-400">|</span>
+            <span className="text-xs text-neutral-600">
+              Sistemas, tecnología e IA al servicio de tu proyecto.
+            </span>
           </div>
-          <div className="flex space-x-4">
-            <span>SYSTEM_ONLINE_2026</span>
+
+          {/* Quick links */}
+          <div className="flex items-center gap-6 text-xs uppercase tracking-wider text-neutral-700 font-semibold">
+            <a href="#vision" className="hover:text-brand-primary transition">Sistemas</a>
+            <a href="#enfoque" className="hover:text-brand-primary transition">Enfoque</a>
+            <a href="#servicios" className="hover:text-brand-primary transition">Servicios</a>
+            <a href="#casos" className="hover:text-brand-primary transition">Casos</a>
+            <a href="#contacto" className="hover:text-brand-primary transition">Contacto</a>
           </div>
+
+          {/* Redes sociales */}
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://www.linkedin.com/in/lucas-avenente-06a18211/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Lucas Avenente"
+              title="LinkedIn · Lucas Avenente"
+              className="w-9 h-9 rounded-full border border-[#E8E2D8] bg-white flex items-center justify-center text-neutral-600 hover:text-brand-primary hover:border-brand-primary transition-colors"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="https://www.instagram.com/avanzayacba/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @avanzayacba"
+              title="Instagram · @avanzayacba"
+              className="w-9 h-9 rounded-full border border-[#E8E2D8] bg-white flex items-center justify-center text-neutral-600 hover:text-brand-primary hover:border-brand-primary transition-colors"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61581096805867"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Avanza Ya"
+              title="Facebook · Avanza Ya"
+              className="w-9 h-9 rounded-full border border-[#E8E2D8] bg-white flex items-center justify-center text-neutral-600 hover:text-brand-primary hover:border-brand-primary transition-colors"
+            >
+              <Facebook className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* Location & Copyright */}
+          <div className="flex items-center gap-2 text-right text-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Córdoba, Argentina &bull; Global Remote &bull; {new Date().getFullYear()}</span>
+          </div>
+
         </div>
       </footer>
-
-      {/* 5. Cyber design customization sandbox drawer panel */}
-      <Customizer 
-        colorTheme={colorTheme}
-        setColorTheme={setColorTheme}
-        agencyName={agencyName}
-        setAgencyName={setAgencyName}
-        showMockup={showMockup}
-        setShowMockup={setShowMockup}
-        uploadedBgUrl={uploadedBgUrl}
-        setUploadedBgUrl={setUploadedBgUrl}
-        isOpen={customizerOpen}
-        setIsOpen={setCustomizerOpen}
-        gridOpacity={gridOpacity}
-        setGridOpacity={setGridOpacity}
-        bgGlowIntensity={bgGlowIntensity}
-        setBgGlowIntensity={setBgGlowIntensity}
-      />
 
     </div>
   );
