@@ -7,7 +7,7 @@ export default function AboutMe() {
   return (
     <section 
       id="sobre-mi" 
-      className="relative bg-[#FFFDFB] border-t border-[#E8E2D8] py-24 lg:py-32 px-6 lg:px-12 z-20"
+      className="relative w-full bg-[#FFFDFB] border-t border-[#E8E2D8] py-16 sm:py-20 lg:py-32 px-4 sm:px-6 lg:px-12 z-20 overflow-hidden"
     >
       <div className="max-w-[1520px] mx-auto">
         
@@ -70,7 +70,7 @@ export default function AboutMe() {
           {/* Lado Derecho: Bloque destacado — Formación continua verificada */}
           <div className="lg:col-span-5">
             <motion.div 
-              className="rounded-3xl p-8 lg:p-10 bg-black text-white border border-neutral-800 relative overflow-hidden shadow-2xl"
+              className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-black text-white border border-neutral-800 relative overflow-hidden shadow-2xl"
               whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.3 }}
             >
@@ -78,7 +78,7 @@ export default function AboutMe() {
               <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-brand-primary/30 to-brand-cream/10 rounded-full filter blur-3xl pointer-events-none"></div>
 
               {/* Header de la tarjeta de certificación */}
-              <div className="flex items-center justify-between mb-8 pb-6 border-b border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-6 border-b border-white/10">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 p-0.5 shadow-lg">
                     <div className="w-full h-full bg-black rounded-[14px] flex items-center justify-center">
