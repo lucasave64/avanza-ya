@@ -409,12 +409,12 @@ export default function RunwayLookbook() {
         .mv-add:hover { transform: rotate(90deg); }
 
         @media (max-width: 820px) {
-          .mv-page-container { height: 750px !important; }
+          .mv-page-container { height: 660px !important; }
           .mv-header { padding: 14px 16px 12px; }
           .mv-r1 { grid-template-columns: 1fr auto; }
           .mv-tabs, .mv-r2, .mv-acct > a:not(:last-child) { display: none; }
           .mv-brand { font-size: 14px; }
-          .mv-main { grid-template-columns: 1fr; grid-template-rows: 1fr 190px; }
+          .mv-main { grid-template-columns: 1fr; grid-template-rows: 1fr 175px; }
           .mv-stage { cursor: auto; }
           .mv-m { cursor: auto; }
           .mv-ring { display: none; }

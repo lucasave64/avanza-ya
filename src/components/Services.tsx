@@ -106,7 +106,7 @@ export default function Services() {
             return (
               <motion.div
                 key={service.id}
-                className="luxury-card rounded-3xl p-8 lg:p-10 flex flex-col justify-between group relative overflow-hidden"
+                className="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between group relative overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -115,7 +115,7 @@ export default function Services() {
               >
                 <div>
                   {/* Top metadata row */}
-                  <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center justify-between gap-3 mb-6">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl bg-[#FEE8D2]/60 border border-brand-primary/20 group-hover:border-brand-primary/50 flex items-center justify-center transition-colors">
                         <Icon className="w-6 h-6 text-brand-primary" />
@@ -150,7 +150,7 @@ export default function Services() {
                 </div>
 
                 {/* Bottom action row */}
-                <div className="mt-8 pt-6 border-t border-[#E8E2D8] flex items-center justify-between">
+                <div className="mt-8 pt-6 border-t border-[#E8E2D8] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-[10px] font-onest uppercase tracking-widest text-neutral-400 font-medium">
                     SYS_TAG: {service.tag}
                   </span>
@@ -171,7 +171,7 @@ export default function Services() {
         </div>
 
         {/* Banner inferior de asesoramiento */}
-        <div className="mt-16 p-8 lg:p-10 rounded-3xl bg-black text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="mt-16 p-6 sm:p-8 lg:p-10 rounded-3xl bg-black text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
             <h4 className="text-xl sm:text-2xl font-onest font-bold text-white tracking-tight">
               ¿No sabés cuál es el punto de partida para tu caso?

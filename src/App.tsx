@@ -63,7 +63,7 @@ export default function App() {
         <div className="max-w-[1520px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
           
           {/* Logo & Slogan */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
             <img 
               src={avanzaYaLogo} 
               alt="Avanza Ya" 
@@ -72,14 +72,14 @@ export default function App() {
             <span className="font-michroma text-sm font-bold text-black tracking-widest uppercase">
               AVANZA<span className="text-brand-primary">.</span>YA
             </span>
-            <span className="text-neutral-400">|</span>
-            <span className="text-xs text-neutral-600">
+            <span className="hidden sm:inline text-neutral-400">|</span>
+            <span className="w-full sm:w-auto text-xs text-neutral-600">
               Sistemas, tecnología e IA al servicio de tu proyecto.
             </span>
           </div>
 
           {/* Quick links */}
-          <div className="flex items-center gap-6 text-xs uppercase tracking-wider text-neutral-700 font-semibold">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs uppercase tracking-wider text-neutral-700 font-semibold">
             <a href="#vision" className="hover:text-brand-primary transition">Sistemas</a>
             <a href="#enfoque" className="hover:text-brand-primary transition">Enfoque</a>
             <a href="#servicios" className="hover:text-brand-primary transition">Servicios</a>

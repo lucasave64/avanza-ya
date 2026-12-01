@@ -183,7 +183,7 @@ export default function Hero() {
 
       {/* Hero Section */}
       <section 
-        className="relative z-10 w-full h-screen flex flex-col justify-end pb-12 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+        className="relative z-10 w-full min-h-[100svh] flex flex-col justify-end pb-12 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
       >
         {/* Redes sociales — esquina superior derecha */}
         <div className="absolute top-4 right-5 sm:top-5 sm:right-8 z-20 flex items-center gap-2">

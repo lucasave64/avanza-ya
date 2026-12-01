@@ -5,8 +5,31 @@
   --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
 body {
   font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Evita desbordes horizontales en pantallas pequeñas */
+#root {
+  overflow-x: clip;
+}
+
+/* Utilidad: contenedores con scroll horizontal sin barra visible (mobile) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes blink {

@@ -675,10 +675,10 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="flex items-center gap-2 p-1.5 rounded-full bg-white border border-[#E8E2D8] shadow-sm self-start md:self-auto">
+          <div className="flex items-center gap-2 p-1.5 rounded-full bg-white border border-[#E8E2D8] shadow-sm self-start md:self-auto max-w-full overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab("carousel")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-onest font-semibold transition-all cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "carousel"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
@@ -690,7 +690,7 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
 
             <button
               onClick={() => setActiveTab("story")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-onest font-semibold transition-all cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "story"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
@@ -702,7 +702,7 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
 
             <button
               onClick={() => setActiveTab("lineup")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-onest font-semibold transition-all cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "lineup"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
@@ -716,11 +716,9 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
 
         {/* 3D WebGL Canvas Stage Container */}
         <div 
-          className="relative w-full rounded-3xl overflow-hidden border border-[#E8E2D8] shadow-2xl transition-all duration-700"
+          className="relative w-full rounded-3xl overflow-hidden border border-[#E8E2D8] shadow-2xl transition-all duration-700 min-h-[460px] sm:min-h-[560px] h-[clamp(460px,62vh,720px)] sm:h-[clamp(560px,72vh,720px)]"
           style={{
             background: "radial-gradient(circle at 50% 45%, #FFF0E6 0%, #FCD9C8 55%, #F5B39A 100%)",
-            minHeight: "560px",
-            height: "clamp(560px, 72vh, 720px)"
           }}
         >
           {/* Three.js Canvas Mount */}
@@ -795,7 +793,7 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
           </div>
 
           {/* Bottom Flavour Selector Bar */}
-          <div className="absolute bottom-5 inset-x-6 sm:inset-x-10 z-10 flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+          <div className="absolute bottom-4 sm:bottom-5 inset-x-4 sm:inset-x-10 z-10 flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
             
             {/* 8 Flavour Selector Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full no-scrollbar">

@@ -44,8 +44,8 @@ export default function Proyectos() {
             </div>
             
             {/* Indicador interactivo */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#E8E2D8] text-xs font-onest font-medium text-neutral-700 shadow-sm shrink-0">
-              <ArrowLeftRight className="w-3.5 h-3.5 text-brand-primary" />
+            <div className="inline-flex items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#E8E2D8] text-xs font-onest font-medium text-neutral-700 shadow-sm shrink-0 max-w-full text-center">
+              <ArrowLeftRight className="w-3.5 h-3.5 text-brand-primary shrink-0" />
               <span>Desliza para izquierda o derecha para elegir</span>
             </div>
           </div>

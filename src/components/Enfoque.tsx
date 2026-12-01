@@ -119,7 +119,7 @@ export default function Enfoque() {
 
               {/* Pilar 1: Personas */}
               <motion.div
-                className="rounded-2xl p-4 border border-white/60 bg-white/40 backdrop-blur-sm shadow-sm transition-all duration-300 relative group overflow-hidden"
+                className="rounded-2xl p-4 border border-white/60 bg-white/75 sm:bg-white/40 backdrop-blur-sm shadow-sm transition-all duration-300 relative group overflow-hidden"
                 whileHover={{ y: -3 }}
               >
                 <div className="w-8 h-8 rounded-lg bg-brand-cream/80 border border-brand-primary/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
@@ -153,7 +153,7 @@ export default function Enfoque() {
 
               {/* Pilar 2: Tecnología */}
               <motion.div
-                className="rounded-2xl p-4 border border-white/60 bg-white/40 backdrop-blur-sm shadow-sm transition-all duration-300 relative group overflow-hidden"
+                className="rounded-2xl p-4 border border-white/60 bg-white/75 sm:bg-white/40 backdrop-blur-sm shadow-sm transition-all duration-300 relative group overflow-hidden"
                 whileHover={{ y: -3 }}
               >
                 <div className="w-8 h-8 rounded-lg bg-neutral-100/80 border border-neutral-300/60 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
