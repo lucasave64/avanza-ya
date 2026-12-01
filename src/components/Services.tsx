@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { 
   Globe2, 
@@ -6,10 +7,51 @@ import {
   Palette, 
   ArrowUpRight, 
   CheckCircle2, 
-  Layers
+  Layers,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 export default function Services() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const scrollToCard = useCallback((direction: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    const step = card ? card.offsetWidth + 20 : el.clientWidth * 0.85;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const cards = Array.from(el.querySelectorAll("[data-card]")) as HTMLElement[];
+    const trackRect = el.getBoundingClientRect();
+    const center = trackRect.left + trackRect.width / 2;
+    let closest = 0;
+    let minDistance = Infinity;
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(cardCenter - center);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = index;
+      }
+    });
+    setActive(closest);
+  }, []);
   const services = [
     {
       id: "01",
@@ -77,7 +119,7 @@ export default function Services() {
   return (
     <section 
       id="servicios" 
-      className="relative bg-[#FFFDFB] border-t border-[#E8E2D8] py-24 lg:py-32 px-6 lg:px-12 z-20"
+      className="relative w-full bg-[#FFFDFB] border-t border-[#E8E2D8] py-24 lg:py-32 px-6 lg:px-12 z-20"
     >
       <div className="max-w-[1520px] mx-auto">
         
@@ -99,75 +141,123 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Grilla de 4 Servicios */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={service.id}
-                className="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between group relative overflow-hidden"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -4 }}
+        {/* Carrusel deslizable en móvil / grilla en desktop */}
+        <div>
+          {/* Flechas de navegación (solo móvil/tablet) */}
+          <div className="flex lg:hidden items-center justify-between gap-3 mb-4">
+            <span className="text-[10px] font-onest uppercase tracking-widest text-neutral-400 font-semibold">
+              Desliza para explorar &nbsp;·&nbsp; {active + 1}/{services.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToCard(-1)}
+                disabled={active === 0}
+                aria-label="Servicio anterior"
+                className="w-8 h-8 rounded-full bg-white border border-[#E8E2D8] text-neutral-700 flex items-center justify-center shadow-sm disabled:opacity-35 active:scale-95 transition"
               >
-                <div>
-                  {/* Top metadata row */}
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FEE8D2]/60 border border-brand-primary/20 group-hover:border-brand-primary/50 flex items-center justify-center transition-colors">
-                        <Icon className="w-6 h-6 text-brand-primary" />
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToCard(1)}
+                disabled={active === services.length - 1}
+                aria-label="Servicio siguiente"
+                className="w-8 h-8 rounded-full bg-white border border-[#E8E2D8] text-neutral-700 flex items-center justify-center shadow-sm disabled:opacity-35 active:scale-95 transition"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={trackRef}
+            onScroll={handleScroll}
+            className="flex lg:grid lg:grid-cols-2 gap-5 lg:gap-10 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
+          >
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <motion.div
+                  key={service.id}
+                  data-card
+                  className="luxury-card shrink-0 w-[86%] sm:w-[62%] lg:w-auto snap-center rounded-3xl p-5 sm:p-7 lg:p-10 flex flex-col justify-between group relative overflow-hidden"
+                  animate={
+                    isMobile
+                      ? { scale: active === index ? 1 : 0.93, opacity: active === index ? 1 : 0.6 }
+                      : { scale: 1, opacity: 1 }
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  whileHover={{ y: -4 }}
+                >
+                  <div>
+                    {/* Top metadata row */}
+                    <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FEE8D2]/60 border border-brand-primary/20 group-hover:border-brand-primary/50 flex items-center justify-center transition-colors">
+                          <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-brand-primary" />
+                        </div>
+                        <span className="text-[10px] sm:text-xs font-onest font-semibold uppercase tracking-widest text-neutral-500">
+                          {service.category}
+                        </span>
                       </div>
-                      <span className="text-xs font-onest font-semibold uppercase tracking-widest text-neutral-500">
-                        {service.category}
+                      
+                      <span className="text-xs font-onest font-bold text-neutral-400 group-hover:text-brand-primary transition-colors px-3 py-1 rounded-full bg-neutral-100">
+                        {service.id}
                       </span>
                     </div>
-                    
-                    <span className="text-xs font-onest font-bold text-neutral-400 group-hover:text-brand-primary transition-colors px-3 py-1 rounded-full bg-neutral-100">
-                      {service.id}
+
+                    {/* Title and Short Description */}
+                    <h3 className="text-xl sm:text-2xl font-onest font-bold text-black tracking-tight mb-3 sm:mb-4 group-hover:text-brand-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-neutral-700 font-onest text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 font-normal">
+                      {service.description}
+                    </p>
+
+                    {/* Points list */}
+                    <div className="space-y-2 sm:space-y-3 pt-4 sm:pt-6 border-t border-[#E8E2D8] font-onest text-xs sm:text-sm text-neutral-600">
+                      {service.points.map((point, pIndex) => (
+                        <div key={pIndex} className="flex items-start gap-2.5 sm:gap-3">
+                          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-primary shrink-0 mt-0.5" />
+                          <span className="leading-snug text-neutral-700 line-clamp-1 lg:line-clamp-none">{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Bottom action row */}
+                  <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-[#E8E2D8] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-[10px] font-onest uppercase tracking-widest text-neutral-400 font-medium">
+                      SYS_TAG: {service.tag}
                     </span>
+
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-onest font-bold uppercase tracking-wider text-black group-hover:text-brand-primary group-hover:translate-x-1 transition-all"
+                    >
+                      <span>Consultar área</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-brand-primary" />
+                    </a>
                   </div>
+                </motion.div>
+              );
+            })}
+          </div>
 
-                  {/* Title and Short Description */}
-                  <h3 className="text-2xl font-onest font-bold text-black tracking-tight mb-4 group-hover:text-brand-primary transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-neutral-700 font-onest text-sm leading-relaxed mb-6 font-normal">
-                    {service.description}
-                  </p>
-
-                  {/* Points list */}
-                  <div className="space-y-3 pt-6 border-t border-[#E8E2D8] font-onest text-sm text-neutral-600">
-                    {service.points.map((point, pIndex) => (
-                      <div key={pIndex} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
-                        <span className="leading-snug text-neutral-700">{point}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom action row */}
-                <div className="mt-8 pt-6 border-t border-[#E8E2D8] flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[10px] font-onest uppercase tracking-widest text-neutral-400 font-medium">
-                    SYS_TAG: {service.tag}
-                  </span>
-
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-onest font-bold uppercase tracking-wider text-black group-hover:text-brand-primary group-hover:translate-x-1 transition-all"
-                  >
-                    <span>Consultar área</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-brand-primary" />
-                  </a>
-                </div>
-              </motion.div>
-            );
-          })}
+          {/* Indicador de progreso (solo móvil/tablet) */}
+          <div className="flex lg:hidden items-center justify-center gap-1.5 mt-4">
+            {services.map((service, index) => (
+              <span
+                key={service.id}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  active === index ? "w-5 bg-brand-primary" : "w-1.5 bg-neutral-300"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Banner inferior de asesoramiento */}

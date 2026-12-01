@@ -675,41 +675,44 @@ export default function ProductShowcase({ embedMode = false }: { embedMode?: boo
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="flex items-center gap-2 p-1.5 rounded-full bg-white border border-[#E8E2D8] shadow-sm self-start md:self-auto max-w-full overflow-x-auto no-scrollbar">
+          <div className="flex w-full md:w-auto items-center gap-1 sm:gap-2 p-1.5 rounded-full bg-white border border-[#E8E2D8] shadow-sm self-start md:self-auto">
             <button
               onClick={() => setActiveTab("carousel")}
-              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`inline-flex flex-1 md:flex-none items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "carousel"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
               }`}
             >
-              <Rotate3D className="w-3.5 h-3.5" />
-              <span>Carrusel 3D</span>
+              <Rotate3D className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="sm:hidden">Carrusel</span>
+              <span className="hidden sm:inline">Carrusel 3D</span>
             </button>
 
             <button
               onClick={() => setActiveTab("story")}
-              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`inline-flex flex-1 md:flex-none items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "story"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
               }`}
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Etiqueta &amp; Historia</span>
+              <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="sm:hidden">Historia</span>
+              <span className="hidden sm:inline">Etiqueta &amp; Historia</span>
             </button>
 
             <button
               onClick={() => setActiveTab("lineup")}
-              className={`inline-flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`inline-flex flex-1 md:flex-none items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-onest font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === "lineup"
                   ? "bg-[#4A1E17] text-white shadow-sm"
                   : "text-neutral-600 hover:text-black"
               }`}
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Colección (8 Sabores)</span>
+              <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="sm:hidden">Colección</span>
+              <span className="hidden sm:inline">Colección (8 Sabores)</span>
             </button>
           </div>
         </div>
